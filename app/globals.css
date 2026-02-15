@@ -1,0 +1,498 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 230 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 12%;
+    --primary: 245 58% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 93%;
+    --secondary-foreground: 230 25% 12%;
+    --muted: 240 5% 93%;
+    --muted-foreground: 230 10% 45%;
+    --accent: 245 58% 95%;
+    --accent-foreground: 245 58% 40%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 15% 88%;
+    --input: 230 15% 88%;
+    --ring: 245 58% 51%;
+    --chart-1: 245 58% 51%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+    --sidebar-background: 240 5% 96%;
+    --sidebar-foreground: 230 25% 20%;
+    --sidebar-primary: 245 58% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 58% 95%;
+    --sidebar-accent-foreground: 245 58% 40%;
+    --sidebar-border: 230 15% 90%;
+    --sidebar-ring: 245 58% 51%;
+  }
+
+  .dark {
+    --background: 230 25% 7%;
+    --foreground: 220 15% 90%;
+    --card: 230 25% 10%;
+    --card-foreground: 220 15% 90%;
+    --popover: 230 25% 10%;
+    --popover-foreground: 220 15% 90%;
+    --primary: 245 58% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 20% 15%;
+    --secondary-foreground: 220 15% 80%;
+    --muted: 230 20% 15%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 245 40% 18%;
+    --accent-foreground: 245 58% 75%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 20% 18%;
+    --input: 230 20% 18%;
+    --ring: 245 58% 58%;
+    --chart-1: 245 70% 60%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 230 25% 8%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 245 58% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 40% 16%;
+    --sidebar-accent-foreground: 245 58% 75%;
+    --sidebar-border: 230 20% 15%;
+    --sidebar-ring: 245 58% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* ============================================================
+   THEME TRANSITION
+   ============================================================ */
+.transition-theme {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(245, 58%, 58%), hsl(280, 65%, 60%), hsl(320, 60%, 55%));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-shift {
+  animation: gradientShift 4s ease infinite;
+  background-size: 200% 200%;
+}
+
+/* ============================================================
+   CARD HOVER EFFECTS
+   ============================================================ */
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px -8px hsl(var(--primary) / 0.15),
+    0 4px 12px -4px hsl(var(--primary) / 0.08);
+}
+
+/* ============================================================
+   LANDING PAGE ANIMATIONS
+   ============================================================ */
+
+/* Floating orbs */
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  25% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+
+  50% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+
+  75% {
+    transform: translate(15px, 10px) scale(1.02);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 20s ease-in-out infinite;
+}
+
+@keyframes floatMedium {
+
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(-25px, 25px) scale(1.03);
+  }
+
+  66% {
+    transform: translate(20px, -15px) scale(0.97);
+  }
+}
+
+.animate-float-medium {
+  animation: floatMedium 15s ease-in-out infinite;
+}
+
+@keyframes floatFast {
+
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+
+  50% {
+    transform: translate(25px, -25px);
+  }
+}
+
+.animate-float-fast {
+  animation: floatFast 10s ease-in-out infinite;
+}
+
+/* Floating particles */
+@keyframes particle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0);
+  }
+
+  10% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+
+  90% {
+    opacity: 0.6;
+    transform: translateY(-80px) scale(0.8);
+  }
+}
+
+.animate-particle {
+  animation: particle 5s ease-in-out infinite;
+}
+
+/* Feature card entrance */
+@keyframes featureCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-feature-card-in {
+  opacity: 0;
+  animation: featureCardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* App enter */
+@keyframes appEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-app-enter {
+  animation: appEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================================
+   MAIN APP ANIMATIONS
+   ============================================================ */
+
+/* Fade in up with spring bounce */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.01);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scale in with bounce */
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Sidebar item slide in */
+@keyframes sidebarSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-sidebar-in {
+  animation: sidebarSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Glass morphism */
+.glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: hsl(var(--card) / 0.75);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+/* Smooth spin for theme toggle */
+@keyframes smoothSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   NOTE CARD COLORS
+   ============================================================ */
+.note-color-rose {
+  background: linear-gradient(135deg, hsl(350, 80%, 95%) 0%, hsl(350, 60%, 92%) 100%);
+}
+
+.note-color-orange {
+  background: linear-gradient(135deg, hsl(25, 90%, 95%) 0%, hsl(25, 70%, 92%) 100%);
+}
+
+.note-color-amber {
+  background: linear-gradient(135deg, hsl(45, 90%, 94%) 0%, hsl(45, 70%, 90%) 100%);
+}
+
+.note-color-emerald {
+  background: linear-gradient(135deg, hsl(155, 60%, 94%) 0%, hsl(155, 45%, 90%) 100%);
+}
+
+.note-color-sky {
+  background: linear-gradient(135deg, hsl(200, 80%, 95%) 0%, hsl(200, 60%, 92%) 100%);
+}
+
+.note-color-violet {
+  background: linear-gradient(135deg, hsl(260, 60%, 95%) 0%, hsl(260, 45%, 92%) 100%);
+}
+
+.note-color-pink {
+  background: linear-gradient(135deg, hsl(330, 70%, 95%) 0%, hsl(330, 50%, 92%) 100%);
+}
+
+.dark .note-color-rose {
+  background: linear-gradient(135deg, hsl(350, 50%, 15%) 0%, hsl(350, 40%, 12%) 100%);
+}
+
+.dark .note-color-orange {
+  background: linear-gradient(135deg, hsl(25, 60%, 15%) 0%, hsl(25, 45%, 12%) 100%);
+}
+
+.dark .note-color-amber {
+  background: linear-gradient(135deg, hsl(45, 60%, 14%) 0%, hsl(45, 45%, 11%) 100%);
+}
+
+.dark .note-color-emerald {
+  background: linear-gradient(135deg, hsl(155, 40%, 14%) 0%, hsl(155, 30%, 11%) 100%);
+}
+
+.dark .note-color-sky {
+  background: linear-gradient(135deg, hsl(200, 50%, 15%) 0%, hsl(200, 40%, 12%) 100%);
+}
+
+.dark .note-color-violet {
+  background: linear-gradient(135deg, hsl(260, 40%, 16%) 0%, hsl(260, 30%, 12%) 100%);
+}
+
+.dark .note-color-pink {
+  background: linear-gradient(135deg, hsl(330, 45%, 15%) 0%, hsl(330, 35%, 12%) 100%);
+}
+
+/* ============================================================
+   DURATION UTILITIES (Tailwind custom)
+   ============================================================ */
+.duration-600 {
+  transition-duration: 600ms;
+}
